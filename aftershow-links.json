@@ -1,0 +1,14 @@
+{
+  "live": {
+    "合肥": {"bvid":"BV1gAeX6QEfG","cid":"42413916630","p":5},
+    "成都": {"bvid":"BV1gAeX6QEfG","cid":"42413392013","p":4},
+    "西安": {"bvid":"BV1gAeX6QEfG","cid":"42403366682","p":3},
+    "大连": {"bvid":"BV1gAeX6QEfG","cid":"42842853334","p":1}
+  },
+  "documentary": {
+    "成都": {"bvid":"BV1h5Vh63EiW","cid":"38695338874","p":1},
+    "上海": {"bvid":"BV1aAe36zEeF","cid":"41972729393","p":1},
+    "西安": {"bvid":"BV1wpnB6eEpv","cid":"42929098493","p":1},
+    "大连": {"bvid":"BV1eeCWzJEcX","cid":"44341986150","p":1}
+  }
+}

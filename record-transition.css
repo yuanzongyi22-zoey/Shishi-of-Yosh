@@ -1,0 +1,14 @@
+.record-transition{position:fixed;inset:0;z-index:1000;pointer-events:none;background:#f0eddfec;contain:layout paint}
+.record-transition-stage{position:absolute;left:var(--record-x);top:var(--record-y);width:var(--record-w);height:var(--record-h);will-change:transform;animation:record-stage-in 1450ms cubic-bezier(.22,.7,.15,1) both}
+.record-transition-back,.record-transition-lid{position:absolute;inset:0;background:#d8d2c7 center/cover no-repeat;box-shadow:8px 7px 20px #28231e35}
+.record-transition-back{background:linear-gradient(130deg,#e5e0d4,#a8a398);border:7px solid #b8b3aa;animation:record-case-fade 1450ms both}
+.record-transition-lid{transform-origin:left center;will-change:transform;animation:record-lid-open 1450ms cubic-bezier(.2,.7,.1,1) both}
+.record-transition-disc{position:absolute;inset:6%;border-radius:50%;background:#c7c4ba center/cover no-repeat;box-shadow:0 0 0 3px #c1c1bc,inset 0 0 20px #ffffffe0;will-change:transform;animation:record-disc-out 1450ms cubic-bezier(.2,.7,.1,1) both}
+.record-transition-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#ffffff4d,transparent,#7f99a330,transparent)}
+.record-transition-disc i{position:absolute;z-index:2;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#252624 0 15%,#ebe9e3 17% 36%,#777f83 38% 52%,#ebe9e3 55%)}
+@keyframes record-stage-in{0%,38%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(var(--record-dx),var(--record-dy),0) scale(var(--record-scale))}}
+@keyframes record-lid-open{0%,10%{transform:scaleX(1);opacity:1}38%{transform:scaleX(.02);opacity:1}52%,100%{transform:scaleX(.02);opacity:0}}
+@keyframes record-case-fade{0%,42%{opacity:1}70%,100%{opacity:0}}
+@keyframes record-disc-out{0%,45%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-40%,0,0) scale(1.14)}}
+.record-transition--close .record-transition-stage,.record-transition--close .record-transition-lid,.record-transition--close .record-transition-disc,.record-transition--close .record-transition-back{animation-direction:reverse}
+@media(prefers-reduced-motion:reduce){.record-transition{display:none}}

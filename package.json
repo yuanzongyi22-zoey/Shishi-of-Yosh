@@ -1,0 +1,20 @@
+{
+  "scripts": {
+    "sync:audio": "node sync-audio.cjs",
+    "sync:lyrics": "node sync-lyrics.cjs",
+    "sync:daping": "node sync-daping.cjs",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "sync:tour-media": "node sync-tour-media.cjs",
+    "sync:scores": "node sync-scores.cjs",
+    "sync:tour-public": "node sync-tour-media.cjs --public"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "vite": "8.4.2"
+  },
+  "name": "shishi-of-yosh",
+  "version": "1.0.0",
+  "private": true
+}
