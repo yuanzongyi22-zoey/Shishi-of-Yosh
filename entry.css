@@ -1,3 +1,14 @@
 .entry{position:relative;overflow:hidden}.entry-depth{position:relative;z-index:1}.entry-mark{filter:drop-shadow(7px 10px 0 #7d1b1690)}.red-particle{position:absolute;z-index:2;width:var(--size);height:var(--size);border-radius:50%;background:#e1322a;pointer-events:none;animation:particle-flight .75s ease-out forwards}@keyframes particle-flight{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}@media(prefers-reduced-motion:reduce){.red-particle{display:none}}
 .entry{cursor:none}.entry-cursor{position:absolute;z-index:5;left:0;top:0;width:42px;height:42px;transform:translate(-50%,-45%);opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}.entry-cursor svg{display:block;width:100%;height:100%}.red-particle{background:#f12a24;box-shadow:0 0 3px #e3322a88;animation-duration:.9s}@media(pointer:coarse){.entry{cursor:pointer}.entry-cursor{display:none}}
 .entry,.entry *{cursor:none!important}.entry-shout{position:absolute;z-index:4;pointer-events:none;color:#f43832;font:12px 'PuHui Light',sans-serif;letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 9px #f1282855;animation:shout-flight 2.3s ease-out forwards}@keyframes shout-flight{to{opacity:0;transform:translate(-105px,-45px) scale(.92)}}@media(pointer:coarse){.entry,.entry *{cursor:pointer!important}}
+
+.entry-loading{position:absolute;bottom:5vh;left:0;right:0;text-align:center;z-index:6;font:12px 'PuHui Light',sans-serif;color:#aaa}
+.entry-loading>span{font-variant-numeric:tabular-nums;font-size:20px;letter-spacing:.15em}
+.entry .entry-loading p{position:static;margin:8px 0;font-size:12px}
+.entry-loading button{background:none;border:0;color:#bbb;padding:8px;font:inherit;pointer-events:auto}
+@media(pointer:coarse){.entry .entry-cursor{display:block;opacity:1;left:50%;top:68%;width:54px;height:54px;pointer-events:auto;touch-action:none}.entry{touch-action:none}}
+
+.entry-shout{font-family:'Noto Serif CJK SC','Songti SC',SimSun,serif;font-size:16px;font-weight:400;line-height:1.6}
+.entry-loading .entry-audio-toggle{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:34px;height:34px;margin-left:7px;padding:7px;color:#bbb}
+.entry-audio-toggle svg{width:20px;height:20px}
+.entry-audio-toggle:focus-visible{outline:1px solid #b5a58a;outline-offset:2px}

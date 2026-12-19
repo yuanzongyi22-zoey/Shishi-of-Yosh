@@ -1,0 +1,12 @@
+{
+  "name": "shishi-of-yosh",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{
+    "binding": "MESSAGES_DB",
+    "database_name": "shishi-messages",
+    "database_id": "7ffdff49-4f66-4bab-b6df-5660d3a12d90",
+    "migrations_dir": "migrations"
+  }],
+  "env": { "preview": { "d1_databases": [] } }
+}

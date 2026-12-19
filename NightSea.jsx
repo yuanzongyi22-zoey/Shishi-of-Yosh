@@ -1,7 +1,7 @@
 import React,{useEffect,useRef} from 'react';
 import './night-sea.css';
 
-export default function NightSea({performances,concerts}){
+export default function NightSea({performances,concerts,songId}){
  const sea=useRef(null),boat=useRef(null);
  const spacing=205,height=Math.max(650,performances.length*spacing+300);
  useEffect(()=>{
@@ -30,7 +30,7 @@ export default function NightSea({performances,concerts}){
  return <div className="night-sea" ref={sea} style={{height}}>
   <div className="sea-water" aria-hidden="true"/>
   <div className="sea-boat" ref={boat} aria-hidden="true"><div className="sea-vessel"/></div>
-  {performances.map((p,i)=>{const c=concerts.find(c=>c.id===p.concertId);if(!c)return null;return <a key={p.id} className={`sea-stop ${i%2?'right':'left'}`} style={{top:220+i*spacing}} href={`#/live/${p.id}`} aria-label={`${c.date} ${c.city} D${c.day} 现场演绎`}><span className="sea-beacon"/><span className="sea-stop-copy"><strong><time>{c.date}</time> · {c.city} <small>D{c.day}</small></strong></span></a>})}
+  {performances.map((p,i)=>{const c=concerts.find(c=>c.id===p.concertId)||{};const label=p.venue||c.city,date=p.date||c.date;return <a key={p.id} className={`sea-stop ${i%2?'right':'left'}`} style={{top:220+i*spacing}} onClick={()=>sessionStorage.setItem('shishi-live-origin',JSON.stringify({songId,scrollY:window.scrollY,route:p.custom?'#/rendition/'+songId+'/'+p.id:'#/live/'+p.id}))} href={p.custom?'#/rendition/'+songId+'/'+p.id:'#/live/'+p.id} aria-label={`${date} ${label} 现场演绎`}><span className="sea-beacon"/><span className="sea-stop-copy"><strong><time>{date}</time> · {label}</strong></span></a>})}
   <span className="sea-end">日出日落，循环往复，祝大家成为自己的太阳</span>
  </div>;
 }

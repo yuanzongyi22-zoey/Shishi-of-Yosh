@@ -21,6 +21,7 @@ function SongBook({songs}){
  const [page,setPage]=useState(0)
  const [direction,setDirection]=useState(0)
  const song=songs[page]
+ const next=(page+direction+songs.length)%songs.length
  function face(index,step){
   const song=songs[index]
   return <span className={'paper '+(step<0?'verso':'recto')}>
@@ -30,17 +31,16 @@ function SongBook({songs}){
   </span>
  }
  function turn(step){
-  setDirection(step)
-  setPage(i=>(i+step+songs.length)%songs.length)
+  if(direction)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setPage(i=>(i+step+songs.length)%songs.length);return}
+  setDirection(step);
  }
  return <figure className="folio">
   <div className="spread">
    {[-1,1].map(step=><button key={step} aria-label={step<0?'上一页':'下一页'} onClick={()=>turn(step)}>
-    <small>{step<0?'适 诗':'Y O S H'}</small>
-    {step<0&&song.cover?<img src={song.cover} alt=""/>:<span className="staves" aria-hidden="true">𝄞</span>}
-    <small>{step<0?'〈 ':''}{page*2+(step<0?1:2)}{step>0?' 〉':''}</small>
+    {face(direction?(direction>0?(step>0?next:page):(step<0?next:page)):page,step)}
    </button>)}
-   {direction!==0&&<i key={page} aria-hidden="true" className={"paper recto turning "+(direction<0?"reverse":"")}/>}
+   {direction!==0&&<div className={'book-leaf '+(direction<0?'book-leaf--back':'')} onAnimationEnd={e=>{if(e.target===e.currentTarget){setPage(next);setDirection(0)}}} aria-hidden="true">{face(direction>0?page:next,1)}{face(direction>0?next:page,-1)}</div>}
   </div>
   <figcaption aria-live="polite"><a href={'#/scores/'+song.id}>{song.title}</a></figcaption>
  </figure>

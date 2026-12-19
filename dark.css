@@ -76,3 +76,10 @@ header,.site-head{background:#090a0b;border-color:#484743}
 /* Film title typography carries through the song archive. */
 .song-live-section h2,.sea-end{font-family:'Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun',serif;font-weight:400}.sea-end{letter-spacing:.08em;font-size:clamp(13px,1.25vw,17px)}@media(max-width:700px){.sea-end{font-size:12px;letter-spacing:.02em;max-width:92vw;white-space:normal;text-align:center}.song-live-section h2{font-size:clamp(20px,5vw,26px)}}
 .song-daping{position:static;max-width:960px;margin:0 auto}.song-daping video{width:100%;aspect-ratio:16/9;max-height:none;object-fit:contain}.song-reading-tabs{flex-wrap:wrap}
+/* One continuous surface across the home sections. */
+:root{--home-surface:#090a0b}
+.archive-section,.journey-section,.guestbook,body>#root>footer{background:var(--home-surface)}
+.archive-section{background-image:none}
+.journey-section .sphere-wrap,.journey-section .infinite-menu{background:var(--home-surface)}
+.guestbook>header,.guestbook form>header{background:transparent;border:0;height:auto;min-height:0;padding:0;position:static}
+#root>footer{background:var(--home-surface);border:0}

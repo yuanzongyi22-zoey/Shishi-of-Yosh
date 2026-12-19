@@ -352,7 +352,7 @@ const InfiniteMenu = ({
       const request = ++atlas.request;
       const total = Math.max(1, list.length);
       atlas.cells = Math.ceil(Math.sqrt(total));
-      const atlasLimit = window.innerWidth < 700 ? 4096 : 6144;
+      const atlasLimit = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),window.innerWidth < 700 ? 2048 : 4096);
       atlas.cell = clamp(Math.floor(atlasLimit / atlas.cells), 64, 768);
       atlas.canvas.width = atlas.cells * atlas.cell;
       atlas.canvas.height = atlas.cells * atlas.cell;
@@ -369,7 +369,7 @@ const InfiniteMenu = ({
         image.decoding = 'async';
         const done = () => {
           pending -= 1;
-          if (pending <= 0) state.started = true;
+          state.started = true;
           wake();
         };
         image.onload = () => {

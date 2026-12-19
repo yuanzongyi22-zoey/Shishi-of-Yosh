@@ -10,11 +10,11 @@ export default function MediaPlayer({nodeKey}){
   return found;
  },[nodeKey]);
  const available=['floor','stage'];
- const [angle,setAngle]=useState(available[0]||null);
- useEffect(()=>{setAngle(available[0]||null)},[nodeKey]);
- const item=views[angle];
- const choose=key=>setAngle(key);
- return <><div className="screen media-screen">{item?item.platform==='local'?<video key={nodeKey+angle} src={item.url} controls playsInline preload="metadata"/>:item.embed?<iframe key={nodeKey+angle} src={item.embed} title={`${labels[angle]} · ${item.platform}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<a className="media-open-source" href={item.url} target="_blank" rel="noopener noreferrer">前往{item.platform==='weibo'?'微博':'原视频'}观看 ↗</a>:null}</div>{available.length>0&&<div className="angles media-angles">{available.map(key=><button key={key} className={angle===key?'active':''} onClick={()=>choose(key)} aria-pressed={angle===key}>{labels[key]}</button>)}{item&&<div className="media-source"><span>{item.platform==='bilibili'?'哔哩哔哩':item.platform==='weibo'?'微博':item.platform==='local'?'本地影像':item.platform}</span>{item.author&&<span> · {item.author}</span>}{item.platform!=='local'&&<a href={item.url} target="_blank" rel="noopener noreferrer">原视频 ↗</a>}</div>}</div>}</>;
+ const [angle,setAngle]=useState(Object.keys(views)[0]||'floor');const [clip,setClip]=useState(0);
+ useEffect(()=>{setAngle(Object.keys(views)[0]||'floor');setClip(0)},[nodeKey]);
+ const source=views[angle];const clips=source?.alternates|| (source?[source]:[]);const item=clips[clip]||source;
+ const choose=key=>{setAngle(key);setClip(0)};
+ return <><div className="screen media-screen">{item?item.platform==='local'?<video key={nodeKey+angle} src={item.url} controls playsInline preload="metadata"/>:item.embed?<iframe sandbox="allow-scripts allow-same-origin allow-presentation" key={nodeKey+angle} src={item.embed} title={`${labels[angle]} · ${item.platform}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<a className="media-open-source" href={item.url} target="_blank" rel="noopener noreferrer">前往{item.platform==='weibo'?'微博':'原视频'}观看 ↗</a>:null}</div>{available.length>0&&<div className="angles media-angles">{available.map(key=><button key={key} className={angle===key?'active':''} onClick={()=>choose(key)} aria-pressed={angle===key}>{labels[key]}</button>)}{clips.length>1&&<div className="media-clips" aria-label="同视角视频">{clips.map((v,i)=><button key={v.url} onClick={()=>setClip(i)} aria-pressed={clip===i} className={clip===i?'active':''}>视频 {i+1}</button>)}</div>}{item&&<div className="media-source"><span>{item.platform==='bilibili'?'哔哩哔哩':item.platform==='weibo'?'微博':item.platform==='local'?'本地影像':item.platform}</span>{item.author&&<span> · {item.author}</span>}{item.platform!=='local'&&<a href={item.url} target="_blank" rel="noopener noreferrer">原视频 ↗</a>}</div>}</div>}</>;
 }
 
 

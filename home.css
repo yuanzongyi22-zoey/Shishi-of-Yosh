@@ -53,3 +53,28 @@
 .tour-side-timeline{height:var(--tour-rail-height)}
 .tour-side-info{top:calc(var(--tour-rail-height)/2);transform:translateY(-50%)}
 @media(max-width:700px){.journey-title h1{font-size:clamp(18px,4.8vw,23px);white-space:nowrap}.tour-overlay{--tour-rail-height:min(64vh,480px)}}
+@media(max-width:700px){
+ .journey-section{display:flex;flex-direction:column;align-items:stretch}
+ .journey-section .journey-title{order:0}
+ .journey-section .sphere-wrap{order:1;width:100%;height:90vw;min-height:340px;margin:0}
+ .journey-section .tour-overlay{order:2;position:relative;top:auto;height:auto;margin:14px 4vw 0;display:flex;flex-direction:column;gap:22px;pointer-events:auto}
+ .journey-section .tour-side-timeline{position:static;width:100%;height:48px;flex-direction:row;gap:8px}
+ .journey-section .tour-side-timeline>button{flex:0 0 28px;min-height:40px;padding:0;background:transparent;transform:rotate(-90deg)}
+ .journey-section .tour-side-track{width:auto;min-height:0;height:44px;flex:1;min-width:0}
+ .journey-section .tour-side-ticks{position:static;height:100%;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:1fr;gap:0}
+ .journey-section .tour-side-ticks button{padding:0;background:transparent;font-size:10px;color:#aaa;border:0;border-radius:0}
+ .journey-section .tour-side-ticks button.active{color:#f0dfbd;box-shadow:inset 0 -1px #b8a078}
+ .journey-section .tour-river,.journey-section .tour-river-fish,.journey-section .tour-river-persimmon{display:none}
+ .journey-section .tour-side-info{position:static;transform:none;min-width:0;padding:0 0 12px;background:transparent;text-align:center}
+ .journey-section .tour-side-info h2{font-size:28px;margin:8px 0}
+ .journey-section .tour-side-info p{font-size:12px;white-space:normal;margin:8px 0 14px}
+ .journey-section .tour-side-info a{font-size:13px}
+}
+@media(min-width:701px){
+ .journey-section{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;isolation:isolate}
+ .journey-section .journey-title{grid-area:1 / 1}
+ .journey-section .sphere-wrap{grid-area:2 / 1;min-width:0}
+ .journey-section .tour-overlay{grid-area:2 / 1;position:relative;top:auto;height:auto;align-self:stretch;margin:0 1vw;pointer-events:none}
+ .journey-section .tour-side-timeline{top:50%;transform:translateY(-50%);height:min(70vh,630px,65vw)}
+ .journey-section .tour-side-info{top:50%;transform:translateY(-50%)}
+}

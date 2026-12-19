@@ -205,6 +205,8 @@ const DepthText = ({
       target.y = baseRotation.y + x * safeTilt;
       start();
     };
+    const handleTilt=e=>{activePointer=true;target.x=baseRotation.x-e.detail.y*safeTilt;target.y=baseRotation.y+e.detail.x*safeTilt;start()};
+    window.addEventListener('entry-tilt',handleTilt);
     const handlePointerLeave = () => {
       activePointer = false;
       target.x = baseRotation.x;
@@ -273,7 +275,8 @@ const DepthText = ({
     start();
     return () => {
       if (canTrackPointer) {
-        window.removeEventListener('pointermove', handlePointerMove);
+        window.removeEventListener('entry-tilt',handleTilt);
+      window.removeEventListener('pointermove', handlePointerMove);
         window.removeEventListener('pointerout', handlePointerOut);
         window.removeEventListener('blur', handlePointerLeave);
       }

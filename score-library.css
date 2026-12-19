@@ -34,3 +34,15 @@
 .sheet-preview>a{display:block;border:0;padding:0;line-height:0}
 .sheet-preview img{display:block;width:auto;max-width:100%;max-height:68vh;object-fit:contain}
 .sheet-preview object{max-width:700px;height:68vh}
+
+@media(min-width:701px){.sheet-preview img{max-height:88.4vh}.sheet-preview object{max-width:910px;height:88.4vh}}
+
+.spread{isolation:isolate;overflow:visible;perspective:1800px}
+.spread>button{z-index:1}
+.book-leaf{position:absolute;left:50%;top:0;bottom:0;width:50%;z-index:5;transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none;animation:bookPageForward 1.05s cubic-bezier(.45,.05,.28,1) both}
+.book-leaf>.paper{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(.5px)}
+.book-leaf>.verso{transform:rotateY(180deg) translateZ(.5px)}
+.book-leaf--back{animation-name:bookPageBack}
+.book-leaf .paper{box-shadow:inset 8px 0 20px -12px #31241677}
+@keyframes bookPageForward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes bookPageBack{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
