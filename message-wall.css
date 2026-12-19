@@ -74,3 +74,9 @@
 @media(prefers-reduced-motion:reduce){.message-wall .animate-marquee{animation:none!important}.wall-column{overflow-x:auto;overflow-y:hidden}}
 .message-wall .animate-marquee[class~="[animation-direction:reverse]"]{animation-direction:reverse}
 .wall-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.message-wall .wall-scene{grid-template-rows:repeat(3,220px);align-items:start;gap:18px}
+.message-wall .wall-column{height:220px;padding:0;overflow:hidden;touch-action:pan-y}
+.message-wall .wall-scene .animate-marquee,.message-wall .wall-scene:focus-within .animate-marquee{animation-play-state:running!important}
+.message-wall .wall-scene .wall-marquee{height:220px;min-height:0}
+.message-wall .wall-message{height:auto;min-height:140px;max-height:210px}
+@media(max-width:700px){.message-wall .wall-scene{grid-template-rows:repeat(3,190px);gap:14px}.message-wall .wall-column,.message-wall .wall-scene .wall-marquee{height:190px}.message-wall .wall-message{min-height:120px;max-height:180px}}

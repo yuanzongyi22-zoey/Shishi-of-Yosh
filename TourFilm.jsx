@@ -1,3 +1,4 @@
+import VideoFrame from './VideoFrame';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import gallery from './tour-gallery.json';
 import heroes from './tour-heroes.json';
@@ -14,7 +15,7 @@ function AftershowFeature({kind,concert}){
  const source=supplied||curated;
  const embed=supplied?.embed||(curated?`https://player.bilibili.com/player.html?bvid=${curated.bvid}&cid=${curated.cid}&p=${curated.p}&autoplay=0&danmaku=false&poster=true`:null);
  const original=supplied?.url||(curated?`https://www.bilibili.com/video/${curated.bvid}?p=${curated.p}`:null);
- return <article className="film-feature"><span>{kind==='live'?'AFTER THE SHOW / 01':'BEHIND THE SCENES / 02'}</span><h2>{kind==='live'?'演唱会后直播':'演唱会纪录片'}</h2><p>{concert.city} · {kind==='live'?`${concert.date} · D${concert.day}`:'巡演影像'}</p>{source?<div className="film-feature-player">{embed?<iframe sandbox="allow-scripts allow-same-origin allow-presentation" src={embed} title={`${concert.city}${kind==='live'?'演唱会后直播':'演唱会纪录片'}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<a href={original} target="_blank" rel="noopener noreferrer">前往原视频 ↗</a>}</div>:<small>影像链接待补充</small>}{original&&<a className="film-feature-source" href={original} target="_blank" rel="noopener noreferrer">B站原视频 ↗</a>}</article>
+ return <article className="film-feature"><span>{kind==='live'?'AFTER THE SHOW / 01':'BEHIND THE SCENES / 02'}</span><h2>{kind==='live'?'演唱会后直播':'演唱会纪录片'}</h2><p>{concert.city} · {kind==='live'?`${concert.date} · D${concert.day}`:'巡演影像'}</p>{source?<div className="film-feature-player">{embed?<VideoFrame embed={embed}><iframe sandbox="allow-scripts allow-same-origin allow-presentation" src={embed} title={`${concert.city}${kind==='live'?'演唱会后直播':'演唱会纪录片'}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></VideoFrame>:<a href={original} target="_blank" rel="noopener noreferrer">前往原视频 ↗</a>}</div>:<small>影像链接待补充</small>}{original&&<a className="film-feature-source" href={original} target="_blank" rel="noopener noreferrer">B站原视频 ↗</a>}</article>
 }
 export default function TourFilm({concert,performances,songs,onOpen}){
  const frames=useMemo(()=>buildShowFlow(concert,performances,songs),[concert,performances,songs]);

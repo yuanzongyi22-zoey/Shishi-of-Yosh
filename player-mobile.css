@@ -1,0 +1,24 @@
+.media-screen{position:relative}
+.media-expand,.media-close-expanded{position:absolute;z-index:5;border:0;color:#fff;background:#000b;cursor:pointer;touch-action:manipulation}
+.media-expand{right:0;bottom:0;width:46px;height:46px;display:grid;place-items:center;border-radius:5px 0 0 0}
+.media-expand svg{width:23px;height:23px}
+.media-close-expanded{left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));padding:10px 14px;font:14px 'Songti SC',serif;border-radius:3px}
+.player .media-angles .media-orientation{font-size:11px;color:#aaa59a;margin-left:auto}
+.media-orientation+.media-source{margin-left:0}
+.screen.media-expanded{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;max-height:none!important;min-height:0!important;background:#000!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important}
+.media-screen.media-expanded iframe,.media-screen.media-expanded video{width:100%;height:100%;object-fit:contain}
+@media(max-width:800px){
+ .player{min-height:100svh;height:auto;padding:68px 5vw max(20px,env(safe-area-inset-bottom));gap:0}
+ .player>.eyebrow{margin:8px 0 0;font-size:10px}
+ .player h1{margin:12px 0 20px;font-size:clamp(30px,8vw,44px)}
+ .player .screen.media-landscape{height:auto;min-height:0;aspect-ratio:var(--media-ratio,16/9);max-height:none}
+ .player .screen.media-portrait{height:calc(100svh - 245px);min-height:260px;max-height:none;background:#000}
+ .player .angles{margin:14px 0 8px;gap:14px}
+ .player .player-links{margin:6px 0 0;gap:20px;padding-bottom:0}
+ .player .media-angles button{font-size:15px}
+ .player .media-angles .media-orientation{font-size:10px}
+ .player .media-source{font-size:10px}
+}
+@media(orientation:portrait){.screen.media-expanded.media-landscape{inset:auto!important;left:50%!important;top:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;height:100dvw!important;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}}
+
+.film-feature-player .media-screen,.cover-screen .media-screen{width:100%;height:100%;min-height:0;border:0;aspect-ratio:var(--media-ratio,16/9)}

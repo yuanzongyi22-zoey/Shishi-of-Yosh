@@ -1,0 +1,14 @@
+.song-back,.film-back,.scores-back,.player>a:first-child,.cover-songs>a:first-child,.message-wall .wall-back,.about>.back-home{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;left:max(5vw,env(safe-area-inset-left))!important;z-index:80!important;display:inline-flex!important;align-items:center;max-width:90vw;min-height:38px;padding:8px 12px!important;border:0!important;border-bottom:0!important;text-decoration:none!important;background:#090a0bf2;border-radius:3px;font-size:14px;line-height:1.5;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.song-back::after,.film-back::after,.scores-back::after,.player>a:first-child::after{display:none!important}
+.song-detail{padding-top:82px}.scores-page{padding-top:82px!important}.cover-songs{padding-top:82px!important}.message-wall:not(.message-wall--embedded){padding-top:72px}.about{padding-top:90px}
+.about h1{font-size:clamp(32px,4.3vw,60px)}.about .about-copy{max-width:850px;margin:35px 0 0}.about .about-copy p{font-size:clamp(15px,1.2vw,20px);line-height:2.1;overflow-wrap:anywhere;max-width:850px}.about .about-copy h2{font-size:clamp(20px,2vw,28px);font-weight:400;margin:42px 0 20px}.about .about-copy .about-ending{font-size:clamp(21px,2.2vw,30px);margin:45px 0 0}
+@media(min-width:801px){.player{padding-top:82px}.player .screen{max-height:calc(100svh - 110px)}}
+@media(max-width:800px){.player{padding:68px 5vw max(20px,env(safe-area-inset-bottom))}.player>.eyebrow{margin:8px 0 0}.player h1{margin:12px 0 20px}}
+@media(max-width:800px){
+ .player:has(>.media-portrait):not(:has(.media-expanded)){display:grid;height:100svh;min-height:580px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(260px,1fr) auto auto;column-gap:0}
+ .player:has(>.media-portrait)>.eyebrow{grid-column:1;grid-row:1}
+ .player:has(>.media-portrait)>h1{grid-column:1;grid-row:2}
+ .player:has(>.media-portrait)>.screen:not(.media-expanded){grid-column:1;grid-row:3;height:100%;min-height:0;max-height:none}
+ .player:has(>.media-portrait)>.angles{grid-column:1;grid-row:4;margin:12px 0 4px}
+ .player:has(>.media-portrait)>.player-links{grid-column:1;grid-row:5;margin:4px 0 0}
+}
