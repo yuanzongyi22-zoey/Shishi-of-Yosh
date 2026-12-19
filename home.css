@@ -78,3 +78,4 @@
  .journey-section .tour-side-timeline{top:50%;transform:translateY(-50%);height:min(70vh,630px,65vw)}
  .journey-section .tour-side-info{top:50%;transform:translateY(-50%)}
 }
+.header-mark{position:relative;overflow:visible}.header-mark .brand-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:138px;height:138px;object-fit:contain;pointer-events:none;max-width:none}@media(max-width:700px){.header-mark .brand-logo{width:95px;height:95px}}

@@ -274,9 +274,9 @@ const DepthText = ({
     applyTransform();
     start();
     return () => {
+      window.removeEventListener('entry-tilt',handleTilt);
       if (canTrackPointer) {
-        window.removeEventListener('entry-tilt',handleTilt);
-      window.removeEventListener('pointermove', handlePointerMove);
+        window.removeEventListener('pointermove', handlePointerMove);
         window.removeEventListener('pointerout', handlePointerOut);
         window.removeEventListener('blur', handlePointerLeave);
       }
